@@ -32,6 +32,6 @@ certifications:
     date: Date to confirm
 product:
   title: Child Health & Physiotherapy
-  description: A placeholder for Bella’s child-health and physiotherapy educational ebook. Add the confirmed cover, description, and product link when available.
-  status: Cover and product link to be added
+  description: Bella’s child-health and physiotherapy educational ebook. Product details and a link will be added when confirmed.
+  status: Product link to be added
 ---
