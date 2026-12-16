@@ -11,6 +11,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const serviceIcons = [Bot, Workflow, Monitor, HeartPulse]
 const serviceColors = ['service-teal', 'service-sage', 'service-ivory', 'service-navy']
@@ -51,14 +52,11 @@ function Navigation() {
   )
 }
 
-function PortraitPlaceholder() {
+function Portrait() {
   return (
-    <div className="portrait-frame" role="img" aria-label="Portrait placeholder">
+    <div className="portrait-frame">
       <div className="portrait-art">
-        <div className="portrait-sun" />
-        <div className="portrait-arch" />
-        <div className="portrait-bust"><span /><i /></div>
-        <div className="portrait-caption"><span>PORTRAIT</span><span>IMAGE TO COME</span></div>
+        <Image src="/images/bella-portrait.jpg.jpeg" alt="Bella Idemudia, physiotherapy graduate" fill sizes="(max-width: 640px) 100vw, 430px" className="portrait-image" priority />
         <div className="portrait-index font-mono">B / 01</div>
       </div>
       <div className="portrait-note"><span className="status-dot" /> Curious by nature, grounded in care.</div>
@@ -80,7 +78,7 @@ function Hero({ intro, role }: { intro: string; role: string }) {
           </div>
           <div className="hero-footnote"><span>01</span><span>HEALTHCARE, REIMAGINED</span><span className="footnote-rule" /></div>
         </div>
-        <PortraitPlaceholder />
+        <Portrait />
       </div>
       <div className="hero-bottom page-width"><span>BASED IN NIGERIA</span><span>OPEN TO COLLABORATION <ArrowDownRight size={13} aria-hidden="true" /></span></div>
     </section>
@@ -91,7 +89,7 @@ function About({ copy }: { copy: string }) {
   return (
     <section className="about section-pad" id="about">
       <div className="page-width about-grid">
-        <div className="about-aside"><p className="eyebrow">A LITTLE ABOUT ME</p><div className="about-photo" role="img" aria-label="Portrait placeholder"><span className="about-photo-sun" /><span className="about-photo-head" /><span className="about-photo-body" /><span className="about-photo-label">PORTRAIT TO COME</span></div><p className="about-aside-note">A human-centred perspective, shaped by health and a growing curiosity for technology.</p></div>
+        <div className="about-aside"><p className="eyebrow">A LITTLE ABOUT ME</p><div className="about-photo"><Image src="/images/bella-portrait.jpg.jpeg" alt="Bella Idemudia in her physiotherapy coat" fill sizes="(max-width: 640px) 230px, 250px" className="about-image" /></div><p className="about-aside-note">A human-centred perspective, shaped by health and a growing curiosity for technology.</p></div>
         <div className="about-main">
           <h2 className="font-serif">Different disciplines.<br /><span>One human focus.</span></h2>
           <p>{copy}</p>
@@ -132,10 +130,13 @@ function Skills({ groups }: { groups: { label: string; skills: string[] }[] }) {
   )
 }
 
-function ProjectVisual({ index }: { index: number }) {
-  return <div className={`project-visual project-visual-${index % 3}`} role="img" aria-label="Project screenshot placeholder">
-    <div className="mock-window"><div className="mock-top"><span /><span /><span /><i>PROJECT PREVIEW</i></div><div className="mock-content"><div className="mock-sidebar"><b /><b /><b /></div><div className="mock-main"><div className="mock-title" /><div className="mock-row"><span /><span /></div><div className="mock-row short"><span /><span /></div><div className="mock-block" /></div></div></div>
-    <span className="visual-placeholder-label">SCREENSHOT PLACEHOLDER</span>
+function ProjectVisual({ index, image, alt, concept = false }: { index: number; image?: string; alt?: string; concept?: boolean }) {
+  return <div className={`project-visual project-visual-${index % 3}${image ? ' has-project-image' : ''}`} role="img" aria-label={alt ?? 'Project screenshot placeholder'}>
+    {image ? <Image src={image} alt={alt ?? ''} fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" className="project-image" /> : <>
+      <div className="mock-window"><div className="mock-top"><span /><span /><span /><i>PROJECT PREVIEW</i></div><div className="mock-content"><div className="mock-sidebar"><b /><b /><b /></div><div className="mock-main"><div className="mock-title" /><div className="mock-row"><span /><span /></div><div className="mock-row short"><span /><span /></div><div className="mock-block" /></div></div></div>
+      <span className="visual-placeholder-label">SCREENSHOT PLACEHOLDER</span>
+    </>}
+    {concept && <span className="visual-placeholder-label concept-label">CONCEPT</span>}
   </div>
 }
 
@@ -145,7 +146,12 @@ function Projects({ projects }: { projects: { slug: string; title: string; descr
       <div className="page-width">
         <div className="projects-heading"><SectionHeading eyebrow="SELECTED WORK" title="Ideas in progress." intro="Early work and explorations. Project details and visuals will be added as each piece takes shape." /><a className="text-link projects-link" href="#contact">Discuss a project <ArrowUpRight size={15} aria-hidden="true" /></a></div>
         <div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.slug}>
-          <ProjectVisual index={index} />
+          <ProjectVisual
+            index={index}
+            image={project.slug === 'naija-kitchen-chatbot' ? '/images/naija-kitchen.png.png' : project.slug === 'apartment-booking' ? '/images/apartment-booking.png.png' : project.slug === 'physiocount' ? '/images/physiocount.png.png' : undefined}
+            alt={project.slug === 'naija-kitchen-chatbot' ? 'Naija Kitchen website with the chatbot open' : project.slug === 'apartment-booking' ? 'ShortStay apartment booking website concept' : project.slug === 'physiocount' ? 'PhysioCount clinic dashboard concept' : undefined}
+            concept={project.slug === 'physiocount'}
+          />
           <div className="project-info"><div className="project-title-row"><h3>{project.title}</h3><span className="project-status">{project.status}</span></div><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
         </article>)}</div>
       </div>
@@ -156,7 +162,7 @@ function Projects({ projects }: { projects: { slug: string; title: string; descr
 function Learning({ items, product }: { items: { title: string; provider: string; date: string }[]; product: { title: string; description: string; status: string } }) {
   return <section className="learning section-pad" id="learning"><div className="page-width learning-grid">
     <div className="cert-panel"><SectionHeading eyebrow="LEARNING IN PUBLIC" title="Curiosity, with structure." /><div className="cert-list">{items.map((item) => <article className="cert-item" key={item.title}><span className="cert-icon"><BrainCircuit size={18} aria-hidden="true" /></span><div><h3>{item.title}</h3><p>{item.provider} <span>·</span> {item.date}</p></div><ArrowUpRight size={16} aria-hidden="true" /></article>)}</div><p className="placeholder-note">Certificate details and dates are placeholders until confirmed.</p></div>
-    <article className="product-panel"><div className="product-cover"><span className="cover-top">A HEALTH EDUCATION PLACEHOLDER</span><div className="cover-art"><HeartPulse size={35} strokeWidth={1.2} aria-hidden="true" /></div><span className="cover-title">{product.title}</span><span className="cover-bottom">BY BELLA IDEMUDIA</span></div><div className="product-copy"><p className="eyebrow">DIGITAL PRODUCT</p><h2>Care knowledge,<br />made approachable.</h2><p>{product.description}</p><span className="product-status">{product.status}</span></div></article>
+    <article className="product-panel"><div className="product-cover"><Image src="/images/child-health-ebook.png.jpeg" alt="When Movement Comes Late: A Parent’s Guide to Cerebral Palsy, Hope, and Physiotherapy Progress" fill sizes="(max-width: 640px) 42vw, (max-width: 900px) 240px, 180px" className="product-image" /></div><div className="product-copy"><p className="eyebrow">DIGITAL PRODUCT</p><h2>Care knowledge,<br />made approachable.</h2><p>{product.description}</p><span className="product-status">{product.status}</span></div></article>
   </div></section>
 }
 
